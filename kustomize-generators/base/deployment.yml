@@ -1,0 +1,49 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dna-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      you: me
+  template:
+    metadata:
+      labels:
+        you: me
+    spec:
+      containers:
+        - name: web
+          image: quay.io/fedora/httpd-24
+          ports:
+            - containerPort: 8080
+            - containerPort: 8443
+ 
+        - name: database
+          image: quay.io/fedora/mysql-80
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: cm-dna
+                  key: user
+ 
+            - name: MYSQL_DATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: cm-dna
+                  key: database
+ 
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secret-dna
+                  key: password
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secret-dna
+                  key: root_password

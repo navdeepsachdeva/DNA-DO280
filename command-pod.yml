@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: command-pod
+  name: command-pod
+spec:
+  containers:
+  - image: quay.io/fedora/httpd-24
+    name: command-pod
+    ports:
+    - containerPort: 8080
+    - containerPort: 8443
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+# oc run command-pod --image=quay.io/fedora/httpd-24 --port=8080 --dry-run=client -o yaml > command-pod.yml

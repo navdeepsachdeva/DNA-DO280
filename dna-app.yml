@@ -1,0 +1,60 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dna-app
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      you: me
+  template:
+    metadata:
+      labels:
+        you: me
+    spec:
+      containers:
+        - name: web
+          image: quay.io/fedora/httpd-24
+          ports:
+            - containerPort: 8080
+            - containerPort: 8443
+
+#  oc create deployment myapp --image=quay.io/fedora/httpd-24 --port=8080 --replicas=4 --dry-run=client -o yaml > command-app.yml
+# oc expose deployment dna-app --dry-run=client -o yaml
+# oc expose service dna-app --dry-run=client -o yaml
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dna-app
+spec:
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  - name: https
+    port: 8443
+    protocol: TCP
+    targetPort: 8443
+  selector:
+    you: me
+status:
+  loadBalancer: {}
+
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: dna-app
+spec:
+  port:
+    targetPort: http
+  to:
+    kind: ""
+    name: dna-app
+    weight: null
+status: {}
+

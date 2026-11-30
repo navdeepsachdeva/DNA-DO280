@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yml
+  - service.yml
+  - route.yml
+
+configMapGenerator:
+  - name: cm-dna
+    literals:
+      - database=dna
+      - user=sauli
+
+
+secretGenerator:
+  - name: secret-dna
+    literals:
+      - password=mypa55
+      - root_password=r00tpa55
+
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    type: generated-disabled-suffix
+  annotations:
+    note: generated-disabled-suffix

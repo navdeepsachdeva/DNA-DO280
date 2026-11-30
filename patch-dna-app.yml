@@ -1,0 +1,10 @@
+---          
+metadata:    
+  name: dna-app
+spec:        
+  replicas: 2
+  template:  
+    metadata:
+      labels:
+        you: me
+        we: you
