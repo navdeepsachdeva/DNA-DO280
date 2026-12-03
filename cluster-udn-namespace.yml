@@ -1,0 +1,35 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: another1
+  labels:
+    k8s.ovn.org/primary-user-defined-network: ""
+    location: helsinki
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: another2
+  labels:
+    k8s.ovn.org/primary-user-defined-network: ""
+    location: helsinki
+
+---
+apiVersion: k8s.ovn.org/v1
+kind: ClusterUserDefinedNetwork
+metadata:
+  name: dna-cudn
+spec:
+  namespaceSelector:
+    matchLabels:
+      location: helsinki
+  network:
+    topology: Layer2
+    layer2:
+      role: Primary
+      subnets:
+        - 80.0.0.0/16
+      ipam:
+        lifecycle: Persistent

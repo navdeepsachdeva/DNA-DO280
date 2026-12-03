@@ -1,0 +1,22 @@
+apiVersion: quota.openshift.io/v1
+kind: ClusterResourceQuota
+metadata:
+  name: kari-quota
+spec:
+  quota:
+    hard:
+      count/configmaps: "5"
+      count/deployments.apps: "2"
+      count/pods: "6"
+      count/routes.route.openshift.io: "2"
+      count/secrets: "4"
+      count/services: "2"
+  selector:
+    annotations:
+      openshift.io/requester: kari
+    labels: null
+status:
+  namespaces: null
+  total: {}
+
+#  oc create clusterresourcequota kari-quota --hard count/pods=6,count/services=2,count/deployments.apps=2,count/secrets=4,count/configmaps=5,count/routes.route.openshift.io=2 --project-annotation-selector=openshift.io/requester=kari --dry-run=client -o yaml > cluster-user-quota.yml

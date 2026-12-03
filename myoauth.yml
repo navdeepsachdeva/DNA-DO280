@@ -1,0 +1,32 @@
+apiVersion: config.openshift.io/v1
+kind: OAuth
+metadata:
+  annotations:
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    release.openshift.io/create-only: "true"
+  creationTimestamp: "2026-11-22T23:15:27Z"
+  generation: 6
+  name: cluster
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    kind: ClusterVersion
+    name: version
+    uid: a5018d6d-5cca-4553-9b50-a8e6e893bb8d
+  resourceVersion: "853700"
+  uid: 25edcf3a-0598-47e5-b1b7-76bbfca239d2
+spec:
+  identityProviders:
+    - name: DNA Local Users
+      type: HTPasswd
+      mappingMethod: claim
+      htpasswd:
+        fileData:
+          name: localusers
+      
+    - htpasswd:
+        fileData:
+          name: htpasswd-secret
+      mappingMethod: claim
+      name: Extra Users
+      type: HTPasswd

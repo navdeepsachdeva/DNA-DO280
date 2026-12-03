@@ -1,0 +1,9 @@
+apiVersion: v2
+name: webchart
+description: DNA Helm chart for Testing
+
+type: application
+
+version: 0.1.0
+
+appVersion: "1.17.0"

@@ -1,0 +1,19 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dna-app
+spec:
+  ports:
+  - name: http
+    port: {{ .Values.service.portHTTP }}
+    protocol: TCP
+    targetPort: {{ .Values.service.portHTTP }}
+  - name: https
+    port: {{ .Values.service.portHTTPS }}
+    protocol: TCP
+    targetPort: {{ .Values.service.portHTTPS }}
+  selector:
+    you: me
+status:
+  loadBalancer: {}

@@ -1,0 +1,51 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dna-app
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      you: me
+  template:
+    metadata:
+      labels:
+        you: me
+    spec:
+      containers:
+        - name: {{ .Values.web.name }}
+          image: {{ .Values.web.repository }}:{{ .Values.web.tag }}
+          imagePullPolicy: {{ .Values.web.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.web.portHTTP }}
+            - containerPort: {{ .Values.web.portHTTPS }}
+ 
+        - name: {{ .Values.db.name }}
+          image: {{ .Values.db.repository }}:{{ .Values.db.tag }}
+          imagePullPolicy: {{ .Values.db.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.db.port }}
+          env:
+            - name: MYSQL_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: cm-dna
+                  key: user
+ 
+            - name: MYSQL_DATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: cm-dna
+                  key: database
+ 
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secret-dna
+                  key: password
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secret-dna
+                  key: root_password

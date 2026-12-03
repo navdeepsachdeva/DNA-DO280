@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bad-pod
+  labels:
+    you: me
+spec:
+  # serviceAccountName: teemu-sa
+  containers:
+    - name: web
+      image: docker.io/library/httpd
+      imagePullPolicy: Never
+      ports:
+        - containerPort: 80

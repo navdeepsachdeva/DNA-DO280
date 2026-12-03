@@ -1,0 +1,15 @@
+---
+apiVersion: k8s.ovn.org/v1
+kind: UserDefinedNetwork
+metadata:
+  name: primary-udn
+  namespace: check1
+spec:
+  topology: Layer2
+  layer2:
+    role: Primary
+    subnets:
+      - "20.0.0.0/16"
+    ipam:
+      lifecycle: Persistent
+

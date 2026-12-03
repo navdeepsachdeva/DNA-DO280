@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: regular-cron
+spec:
+  jobTemplate:
+    metadata:
+      name: regular-cron
+    spec:
+      template:
+        metadata: {}
+        spec:
+          containers:
+          - command:
+            - ls
+            - /etc/ssh/
+            image: quay.io/fedora/httpd-24
+            name: regular-cron
+            resources: {}
+          restartPolicy: OnFailure
+  schedule: '*/1 9-17 * * 1-5'
+status: {}
